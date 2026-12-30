@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" shape-rendering="crispEdges">
+  <!-- 16 px tile atlas: deck and wall cells -->
+  <g>
+    <rect x="0" y="0" width="16" height="16" fill="#273847"/><path d="M1 1H14M1 14H14" stroke="#344b5b"/><path d="M4 5h1v1H4zM11 10h1v1h-1z" fill="#496171"/>
+    <rect x="16" y="0" width="16" height="16" fill="#2a3b49"/><path d="M0 8H16M8 0V8" stroke="#3b5261"/><path d="M3 3h2v1H3zM12 12h1v1h-1z" fill="#526b79"/>
+    <rect x="32" y="0" width="16" height="16" fill="#253644"/><path d="M1 4H14M1 12H14" stroke="#314958"/><path d="M5 7h6v1H5z" fill="#587281"/>
+    <rect x="48" y="0" width="16" height="16" fill="#293b4a"/><path d="M0 3H16M0 13H16" stroke="#40596a"/><path d="M2 7h2v2H2zM12 7h2v2h-2z" fill="#607b88"/>
+    <rect x="64" y="0" width="16" height="16" fill="#263744"/><path d="M2 2H13V13H2Z" fill="none" stroke="#344c5b"/><path d="M5 5h2v2H5zM10 10h1v1h-1z" fill="#597382"/>
+    <rect x="80" y="0" width="16" height="16" fill="#283a48"/><path d="M1 2H14M1 13H14" stroke="#3a5261"/><path d="M3 7H13V9H3Z" fill="#314957"/>
+    <rect x="96" y="0" width="16" height="16" fill="#263745"/><path d="M0 5H16M0 11H16" stroke="#3b5260"/><path d="M7 2h2v2H7zM3 13h2v1H3z" fill="#627d8b"/>
+    <rect x="112" y="0" width="16" height="16" fill="#293b49"/><path d="M2 2H14V14H2Z" fill="none" stroke="#435b68"/><path d="M4 5h3v1H4zM9 10h3v1H9z" fill="#607987"/>
+    <rect x="128" y="0" width="16" height="16" fill="#263744"/><path d="M0 4H16M0 12H16" stroke="#3b5361"/><path d="M5 7h6v2H5z" fill="#314956"/>
+    <rect x="144" y="0" width="16" height="16" fill="#283a48"/><path d="M1 1H14V14H1Z" fill="none" stroke="#425967"/><path d="M3 7h2v2H3zM11 7h2v2h-2z" fill="#677f8c"/>
+    <rect x="160" y="0" width="16" height="16" fill="#253644"/><path d="M0 6H16M0 10H16" stroke="#3b5261"/><path d="M7 2h2v2H7zM7 12h2v2H7z" fill="#597382"/>
+    <rect x="176" y="0" width="16" height="16" fill="#293b49"/><path d="M2 3H14M2 13H14" stroke="#435b68"/><path d="M4 6h8v4H4z" fill="#304956"/>
+    <rect x="192" y="0" width="16" height="16" fill="#263744"/><path d="M2 2H14V14H2Z" fill="none" stroke="#394f5d"/><path d="M6 4h4v1H6zM5 11h6v1H5z" fill="#5a7482"/>
+    <rect x="208" y="0" width="16" height="16" fill="#293b49"/><path d="M0 4H16M0 12H16" stroke="#425a69"/><path d="M3 7h10v2H3z" fill="#334d5c"/>
+    <rect x="224" y="0" width="16" height="16" fill="#253644"/><path d="M1 2H15M1 14H15" stroke="#3e5664"/><path d="M4 6h3v3H4zM11 6h2v3h-2z" fill="#66818d"/>
+    <rect x="240" y="0" width="16" height="16" fill="#293b49"/><path d="M2 1H14V15H2Z" fill="none" stroke="#435b69"/><path d="M4 5h8v1H4zM4 10h8v1H4z" fill="#344c5a"/>
+  </g>
+  <!-- 16px wall tiles -->
+  <g>
+    <rect x="0" y="16" width="16" height="16" fill="#14232e"/><path d="M0 1H16M1 2V15M15 2V15" stroke="#91a9b5"/><path d="M2 5H14M2 12H14" stroke="#263c49"/><rect x="6" y="7" width="4" height="2" fill="#314b59"/>
+    <rect x="16" y="16" width="16" height="16" fill="#172733"/><path d="M0 1H16M1 2V15M15 2V15" stroke="#91a9b5"/><path d="M2 5H14M2 12H14" stroke="#2c4350"/><rect x="3" y="7" width="2" height="2" fill="#5a7785"/><rect x="11" y="7" width="2" height="2" fill="#5a7785"/>
+    <rect x="32" y="16" width="16" height="16" fill="#14232e"/><path d="M0 1H16M1 2V15M15 2V15" stroke="#91a9b5"/><path d="M4 4H12V13H4Z" fill="#1f3340" stroke="#48616e"/><path d="M6 7H10" stroke="#6b8793"/>
+    <rect x="48" y="16" width="16" height="16" fill="#172733"/><path d="M0 1H16M1 2V15M15 2V15" stroke="#91a9b5"/><path d="M4 4H12V13H4Z" fill="#263e4b" stroke="#506c79"/><rect x="10" y="8" width="1" height="2" fill="#82d8cf"/>
+    <rect x="64" y="16" width="16" height="16" fill="#14232e"/><path d="M0 1H16M1 2V15M15 2V15" stroke="#91a9b5"/><path d="M2 8H14" stroke="#344d5a"/><rect x="7" y="5" width="2" height="5" fill="#576f7a"/>
+    <rect x="80" y="16" width="16" height="16" fill="#172733"/><path d="M0 1H16M1 2V15M15 2V15" stroke="#91a9b5"/><path d="M3 4H13V12H3Z" fill="#213744" stroke="#405a68"/><path d="M5 6H11M5 9H11" stroke="#6c8590"/>
+    <rect x="96" y="16" width="16" height="16" fill="#14232e"/><path d="M0 1H16M1 2V15M15 2V15" stroke="#91a9b5"/><path d="M4 4V13M8 4V13M12 4V13" stroke="#314b58"/>
+    <rect x="112" y="16" width="16" height="16" fill="#172733"/><path d="M0 1H16M1 2V15M15 2V15" stroke="#91a9b5"/><path d="M3 4H13V13H3Z" fill="#1f3542" stroke="#49636f"/><path d="M5 6H11M5 9H11" stroke="#647d88"/>
+  </g>
+  <!-- Cryo-bed active (48x32) -->
+  <g transform="translate(0 64)">
+    <rect x="1" y="1" width="46" height="30" fill="#14242e" stroke="#9ab4bf" stroke-width="2"/>
+    <rect x="4" y="4" width="40" height="24" fill="#2c5361" stroke="#6caab5" stroke-width="2"/>
+    <rect x="7" y="7" width="34" height="18" fill="#7ac1c8"/>
+    <rect x="10" y="10" width="7" height="9" fill="#d5e8e4"/><rect x="17" y="12" width="16" height="5" fill="#cbdedb"/>
+    <rect x="35" y="11" width="6" height="9" fill="#16323d" stroke="#7fe2d1"/>
+    <rect x="37" y="13" width="2" height="2" fill="#b7ffea"/>
+  </g>
+  <!-- Cryo-bed damaged and empty (48x32) -->
+  <g transform="translate(48 64)">
+    <rect x="1" y="1" width="46" height="30" fill="#28232c" stroke="#b7787b" stroke-width="2"/>
+    <rect x="4" y="4" width="40" height="24" fill="#48353c" stroke="#ad666d" stroke-width="2"/>
+    <rect x="7" y="7" width="34" height="18" fill="#61464d"/>
+    <path d="M10 8L21 15L15 25M36 8L27 15L34 24M20 15L27 15" fill="none" stroke="#ff9a87" stroke-width="2"/>
+    <rect x="35" y="11" width="6" height="9" fill="#3b2029" stroke="#ff786f"/>
+    <rect x="37" y="13" width="2" height="2" fill="#ffb39e"/>
+  </g>
+  <!-- Maintenance desk with two empty drawers (48x32) -->
+  <g transform="translate(96 64)">
+    <rect x="2" y="4" width="44" height="22" fill="#263d48" stroke="#9aadb4" stroke-width="2"/>
+    <rect x="5" y="6" width="38" height="9" fill="#70868b"/><path d="M6 8H42" stroke="#aebdb9"/>
+    <rect x="6" y="18" width="16" height="6" fill="#1b2b35" stroke="#627782"/><rect x="26" y="18" width="16" height="6" fill="#1b2b35" stroke="#627782"/>
+    <path d="M12 21H16M32 21H36" stroke="#9fb3bb"/>
+    <path d="M7 27V31M41 27V31" stroke="#879da4" stroke-width="2"/>
+  </g>
+  <!-- Numbered locker, closed (32x32) -->
+  <g transform="translate(144 64)">
+    <rect x="2" y="1" width="28" height="30" fill="#40545e" stroke="#a8b8ba" stroke-width="2"/>
+    <rect x="5" y="4" width="22" height="24" fill="#526a72" stroke="#738c90"/>
+    <path d="M8 8H24M8 24H24" stroke="#344952"/>
+    <rect x="21" y="14" width="3" height="5" fill="#d0bd83"/>
+  </g>
+  <!-- Locker open interior -->
+  <g transform="translate(176 64)">
+    <rect x="2" y="1" width="28" height="30" fill="#263640" stroke="#a8b8ba" stroke-width="2"/>
+    <rect x="5" y="4" width="22" height="24" fill="#101b23" stroke="#738c90"/>
+    <path d="M8 11H24M8 20H24" stroke="#40555e"/>
+    <rect x="8" y="15" width="8" height="3" fill="#d2bd84"/>
+  </g>
+  <!-- Spherical AI core (48x48) -->
+  <g transform="translate(208 64)">
+    <circle cx="24" cy="24" r="22" fill="#142a35" stroke="#789aa5" stroke-width="2"/>
+    <circle cx="24" cy="24" r="16" fill="#234650" stroke="#6ed4c5" stroke-width="2"/>
+    <circle cx="24" cy="24" r="7" fill="#b8f5e5" stroke="#e1fff4"/>
+    <path d="M24 3V9M24 39V45M3 24H9M39 24H45M9 9L14 14M34 34L39 39M39 9L34 14M14 34L9 39" stroke="#7fe2d1" stroke-width="3"/>
+    <path d="M13 18L17 14M31 34L35 30M35 18L31 14M17 34L13 30" stroke="#527b82" stroke-width="2"/>
+  </g>
+  <!-- Terminal 32x32 -->
+  <g transform="translate(208 112)">
+    <rect x="2" y="1" width="28" height="27" fill="#364b58" stroke="#a3b6bc" stroke-width="2"/>
+    <rect x="5" y="4" width="22" height="17" fill="#0e252e" stroke="#58757d"/>
+    <path d="M8 8H23M8 11H20M8 14H24M8 17H16" stroke="#69c8b7"/>
+    <rect x="11" y="29" width="10" height="2" fill="#9aadb4"/>
+  </g>
+  <!-- Maintenance grille (32x16) -->
+  <g transform="translate(224 112)">
+    <rect x="1" y="1" width="30" height="14" fill="#15242d" stroke="#8ea2aa" stroke-width="2"/>
+    <path d="M5 3V13M10 3V13M15 3V13M20 3V13M25 3V13" stroke="#93a9b0" stroke-width="2"/>
+    <path d="M3 7H29" stroke="#506772"/>
+  </g>
+  <!-- Card reader (8x16) -->
+  <g transform="translate(0 112)">
+    <rect x="1" y="1" width="6" height="14" fill="#173f4a" stroke="#a7c7c9"/>
+    <rect x="3" y="4" width="2" height="4" fill="#7fe2d1"/><rect x="3" y="11" width="2" height="2" fill="#e2d08f"/>
+  </g>
+  <!-- keycard (16x16) -->
+  <g transform="translate(16 112)">
+    <rect x="1" y="3" width="14" height="10" fill="#d2bd84" stroke="#f3e5b6"/>
+    <rect x="3" y="5" width="8" height="6" fill="#40565c"/><rect x="12" y="7" width="2" height="2" fill="#7fe2d1"/>
+  </g>
+  <!-- vertical sliding door (16x48) -->
+  <g transform="translate(32 112)">
+    <rect x="1" y="1" width="14" height="46" fill="#344852" stroke="#a3b7bd" stroke-width="2"/>
+    <path d="M4 4V44M12 4V44" stroke="#607985" stroke-width="2"/>
+    <path d="M5 16H11M5 31H11" stroke="#92a9b0"/>
+    <rect x="10" y="23" width="2" height="3" fill="#7fe2d1"/>
+  </g>
+  <!-- horizontal sliding door (32x16) -->
+  <g transform="translate(48 112)">
+    <rect x="1" y="1" width="30" height="14" fill="#344852" stroke="#a3b7bd" stroke-width="2"/>
+    <path d="M4 4H28M4 12H28" stroke="#607985" stroke-width="2"/>
+    <path d="M13 5V11M20 5V11" stroke="#92a9b0"/>
+    <rect x="15" y="5" width="3" height="2" fill="#7fe2d1"/>
+  </g>
+</svg>

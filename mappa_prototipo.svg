@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#233342" stroke-width="1"/></pattern>
+    <style>
+      .wall{fill:#172431;stroke:#9db3c4;stroke-width:6;shape-rendering:crispEdges}
+      .floor{fill:#263746;stroke:#506575;stroke-width:2;shape-rendering:crispEdges}
+      .label{font: bold 20px monospace;letter-spacing:1px;fill:#edf5f8}
+      .small{font: 13px monospace;fill:#adc0cd}
+      .pod{fill:#4a7887;stroke:#9bd5df;stroke-width:3}
+      .podglass{fill:#8fcbd1;stroke:#d6fbf7;stroke-width:2}
+      .detail{fill:#344c5c;stroke:#8da7b7;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#101923"/>
+  <rect x="20" y="20" width="1160" height="720" fill="url(#grid)" opacity=".55"/>
+
+  <!-- cryo chamber -->
+  <rect class="floor" x="70" y="110" width="470" height="500"/>
+  <path class="wall" d="M70 110H540V320 M540 390V430V610H70Z" fill="none"/>
+  <text class="label" x="92" y="145">SALA CRYO-214</text>
+  <text class="small" x="92" y="166">12 CRYO-BEDS · 1 GUASTO</text>
+  <!-- six pods left and six right; damaged is bottom right -->
+  <g>
+    <g transform="translate(120 195)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(120 255)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(120 315)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(120 375)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(120 435)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(120 495)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(365 195)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(365 255)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(365 315)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(365 375)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(365 435)"><rect class="pod" width="72" height="48" rx="8"/><rect class="podglass" x="8" y="8" width="48" height="32" rx="6"/><rect x="60" y="13" width="6" height="22" fill="#66e0c3"/></g>
+    <g transform="translate(365 495)"><rect x="-4" y="-4" width="80" height="56" fill="#512f38" stroke="#ff786f" stroke-width="3" stroke-dasharray="5 4"/><rect x="0" y="0" width="72" height="48" rx="8" fill="#5a4046" stroke="#ff786f" stroke-width="3"/><rect x="8" y="8" width="48" height="32" rx="6" fill="#8b5960" stroke="#ffc0a7" stroke-width="2"/><path d="M11 12L49 37M49 12L11 37" stroke="#ffe0bd" stroke-width="3"/><text x="60" y="31" fill="#ff786f" font-size="17">!</text></g>
+  </g>
+
+  <!-- corridor spine -->
+  <rect class="floor" x="540" y="280" width="180" height="150"/>
+  <path class="wall" d="M540 280H600 M660 280H720V320 M720 390V430H610 M650 430H540" fill="none"/>
+  <!-- porte chiuse: accesso cryo, manutenzione, IA core e ascensore -->
+  <rect x="529" y="320" width="22" height="70" fill="#8b3d48" stroke="#ffc0a7" stroke-width="3"/>
+  <path d="M534 326V384M545 326V384" stroke="#e98d83" stroke-width="2"/>
+  <rect x="610" y="269" width="60" height="22" fill="#8b3d48" stroke="#ffc0a7" stroke-width="3"/>
+  <path d="M616 274H664M616 285H664" stroke="#e98d83" stroke-width="2"/>
+  <rect x="709" y="320" width="22" height="70" fill="#8b3d48" stroke="#ffc0a7" stroke-width="3"/>
+  <path d="M714 326V384M725 326V384" stroke="#e98d83" stroke-width="2"/>
+  <!-- lettori card montati a parete, sul lato destro di ciascun approccio -->
+  <g fill="#173f4a" stroke="#7fe2d1" stroke-width="2">
+    <!-- Cryo: interno a sud della porta, corridoio a nord -->
+    <rect x="512" y="396" width="14" height="26" rx="2"/><rect x="554" y="292" width="14" height="26" rx="2"/>
+    <!-- Manutenzione: lettore interno sopra e a destra della porta; esterno nel corridoio -->
+    <rect x="680" y="248" width="20" height="26" rx="2"/><rect x="680" y="286" width="20" height="26" rx="2"/>
+    <!-- IA Core: lettore interno sul lato stanza e quello esterno sul lato corridoio -->
+    <rect x="738" y="392" width="26" height="20" rx="2"/><rect x="678" y="392" width="26" height="20" rx="2"/>
+  </g>
+  <g fill="#7fe2d1">
+    <rect x="517" y="403" width="4" height="9"/><rect x="559" y="299" width="4" height="9"/>
+    <rect x="686" y="254" width="8" height="4"/><rect x="686" y="292" width="8" height="4"/>
+    <rect x="744" y="398" width="9" height="4"/><rect x="684" y="398" width="9" height="4"/>
+  </g>
+  <rect x="610" y="419" width="40" height="22" fill="#8b3d48" stroke="#ffc0a7" stroke-width="3"/>
+  <path d="M616 424H644M616 435H644" stroke="#e98d83" stroke-width="2"/>
+  <rect x="570" y="452" width="120" height="95" fill="#1c2934" stroke="#8297a5" stroke-width="4"/>
+  <rect x="590" y="470" width="80" height="58" fill="#263746" stroke="#9db3c4" stroke-width="3"/>
+  <path d="M630 470V528M590 484H670M590 513H670" stroke="#506575" stroke-width="2"/>
+  <text class="small" x="582" y="570">ASCENSORE · INATTIVO</text>
+  <text class="small" x="570" y="365">CORRIDOIO</text>
+  <!-- maintenance branch -->
+  <rect class="floor" x="540" y="110" width="270" height="170"/>
+  <path class="wall" d="M540 110H810V280H670 M610 280H540" fill="none"/>
+  <text class="label" x="560" y="145">SALA</text><text class="label" x="560" y="168">MANUTENZIONE</text>
+  <rect class="detail" x="570" y="192" width="120" height="42"/><rect x="580" y="199" width="100" height="5" fill="#9fb3bd"/><rect x="580" y="228" width="8" height="18" fill="#9fb3bd"/><rect x="672" y="228" width="8" height="18" fill="#9fb3bd"/>
+  <text class="small" x="596" y="220">SCRIVANIA</text>
+  <g><rect class="detail" x="720" y="155" width="28" height="88"/><path d="M734 155V243M720 177H748M720 199H748M720 221H748" stroke="#9db3c4" stroke-width="2"/><rect class="detail" x="756" y="155" width="28" height="88"/><path d="M770 155V243M756 177H784M756 199H784M756 221H784" stroke="#9db3c4" stroke-width="2"/></g>
+  <text class="small" x="716" y="262">4 ARMADIETTI</text>
+  <!-- AI room -->
+  <rect class="floor" x="720" y="280" width="410" height="330"/>
+  <path class="wall" d="M720 280H1130V610H720V390 M720 320V280" fill="none"/>
+  <text class="label" x="750" y="320">SALA IA CORE</text>
+  <circle cx="925" cy="455" r="92" fill="#1c3442" stroke="#7294a5" stroke-width="5"/>
+  <circle cx="925" cy="455" r="65" fill="#243f4b" stroke="#7fe2d1" stroke-width="4"/>
+  <circle cx="925" cy="455" r="28" fill="#7fe2d1" stroke="#d7fff0" stroke-width="4"/>
+  <path d="M925 363V391M925 519V547M833 455H861M989 455H1017M860 390L880 410M970 500L990 520M990 390L970 410M880 500L860 520" stroke="#8ed9d1" stroke-width="6"/>
+  <rect class="detail" x="1040" y="400" width="48" height="110"/><rect x="1048" y="412" width="32" height="9" fill="#70d7c6"/><rect x="1048" y="432" width="32" height="9" fill="#70d7c6"/><rect x="1048" y="452" width="32" height="9" fill="#70d7c6"/>
+  <text class="small" x="1030" y="530">TERMINALE</text>
+  <!-- unobtrusive legend -->
+  <rect x="70" y="650" width="1060" height="54" fill="#172431" stroke="#506575" stroke-width="2"/>
+  <rect x="95" y="668" width="20" height="18" fill="#4a7887" stroke="#9bd5df" stroke-width="2"/><text class="small" x="126" y="682">CRYO-BED ATTIVO</text>
+  <rect x="330" y="668" width="20" height="18" fill="#5a4046" stroke="#ff786f" stroke-width="2"/><text class="small" x="361" y="682">CRYO-BED GUASTO</text>
+  <rect x="600" y="668" width="20" height="18" fill="#344c5c" stroke="#8da7b7" stroke-width="2"/><text class="small" x="631" y="682">ARREDI / TERMINALI</text>
+  <rect x="855" y="668" width="20" height="18" fill="#8b3d48" stroke="#ffc0a7" stroke-width="2"/><text class="small" x="886" y="682">PORTA CHIUSA</text>
+  <rect x="1015" y="666" width="14" height="22" rx="2" fill="#173f4a" stroke="#7fe2d1" stroke-width="2"/><rect x="1020" y="672" width="4" height="8" fill="#7fe2d1"/><text class="small" x="1038" y="682">LETTORE CARD</text>
+</svg>

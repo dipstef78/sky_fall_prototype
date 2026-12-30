@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="32" viewBox="0 0 96 32" shape-rendering="crispEdges">
+  <!-- Three 32x32 pixel frames: idle and two walking steps. Transparent canvas. -->
+  <g transform="translate(0 0)">
+    <path d="M11 25H21V29H11Z" fill="#172431"/><path d="M10 23H14V28H10ZM18 23H22V28H18Z" fill="#26343b"/>
+    <path d="M9 12H23V23H9Z" fill="#425f70" stroke="#172431" stroke-width="2"/>
+    <path d="M7 14H10V21H7ZM22 14H25V21H22Z" fill="#d7b27a" stroke="#172431"/>
+    <path d="M10 20H22V24H10Z" fill="#d4c18c"/><path d="M12 22H14M18 22H20" stroke="#26343b" stroke-width="2"/>
+    <path d="M11 7H21V13H11Z" fill="#e1d09a" stroke="#172431" stroke-width="2"/>
+    <path d="M10 6H22V11H10Z" fill="#a8d8dd" stroke="#d7e8e2"/><path d="M12 8H20V10H12Z" fill="#507f8b"/>
+    <path d="M8 13L10 11H22L24 13V16H8Z" fill="#4a6878"/>
+    <rect x="9" y="16" width="14" height="2" fill="#7fe2d1"/><rect x="15" y="12" width="2" height="3" fill="#e2bd73"/>
+    <path d="M12 25H15V29H11V27ZM18 25H21V27L22 29H18Z" fill="#bec9c5" stroke="#172431"/>
+  </g>
+  <g transform="translate(32 0)">
+    <path d="M11 25H21V29H11Z" fill="#172431"/><path d="M9 23H14V28H9ZM19 23H23V27H19Z" fill="#26343b"/>
+    <path d="M9 12H23V23H9Z" fill="#425f70" stroke="#172431" stroke-width="2"/>
+    <path d="M7 14H10V21H7ZM22 14H25V21H22Z" fill="#d7b27a" stroke="#172431"/>
+    <path d="M10 20H22V24H10Z" fill="#d4c18c"/><path d="M12 22H14M18 22H20" stroke="#26343b" stroke-width="2"/>
+    <path d="M11 7H21V13H11Z" fill="#e1d09a" stroke="#172431" stroke-width="2"/>
+    <path d="M10 6H22V11H10Z" fill="#a8d8dd" stroke="#d7e8e2"/><path d="M12 8H20V10H12Z" fill="#507f8b"/>
+    <path d="M8 13L10 11H22L24 13V16H8Z" fill="#4a6878"/><rect x="9" y="16" width="14" height="2" fill="#7fe2d1"/>
+    <path d="M12 25H15V28H13V30H10V27ZM18 25H21V27L23 29H19Z" fill="#bec9c5" stroke="#172431"/>
+  </g>
+  <g transform="translate(64 0)">
+    <path d="M11 25H21V29H11Z" fill="#172431"/><path d="M10 23H14V27H10ZM18 23H23V28H18Z" fill="#26343b"/>
+    <path d="M9 12H23V23H9Z" fill="#425f70" stroke="#172431" stroke-width="2"/>
+    <path d="M7 14H10V21H7ZM22 14H25V21H22Z" fill="#d7b27a" stroke="#172431"/>
+    <path d="M10 20H22V24H10Z" fill="#d4c18c"/><path d="M12 22H14M18 22H20" stroke="#26343b" stroke-width="2"/>
+    <path d="M11 7H21V13H11Z" fill="#e1d09a" stroke="#172431" stroke-width="2"/>
+    <path d="M10 6H22V11H10Z" fill="#a8d8dd" stroke="#d7e8e2"/><path d="M12 8H20V10H12Z" fill="#507f8b"/>
+    <path d="M8 13L10 11H22L24 13V16H8Z" fill="#4a6878"/><rect x="9" y="16" width="14" height="2" fill="#7fe2d1"/>
+    <path d="M12 25H15V27L13 29H10L11 27ZM18 25H21V29H18L17 27Z" fill="#bec9c5" stroke="#172431"/>
+  </g>
+</svg>
