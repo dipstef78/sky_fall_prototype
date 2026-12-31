@@ -1,25 +1,24 @@
 extends Node2D
 
 const TILE_SIZE := 16
-const TILESET_SOURCE_ID := 2
-const FLOOR_TILE := Vector2i(2, 2)
-const WALL_HORIZONTAL := Vector2i(3, 0)
-const WALL_VERTICAL := Vector2i(2, 0)
-const WALL_TOP_CORNER := Vector2i(0, 3)
-const WALL_BOTTOM_CORNER := Vector2i(3, 3)
-const TILE_FLIP_H := 4096
 const CODE_LOCKER_4 := "25012078"
 const CONTAINER_SLOT_SCENE = preload("res://ui/container_slot.tscn")
 const HUD_SCENE = preload("res://ui/hud.tscn")
 const INVENTORY_MODEL_SCRIPT = preload("res://scripts/inventory_model.gd")
 const COMPUTER_TEXTURE = preload("res://assets/props/computer_spritesheet.png")
-const ROOM_TILE_TEXTURE = preload("res://assets/tilesets/skyfall_tileset.png")
+const DOOR_OPEN_SOUND = preload("res://assets/audio/sfx/metal_door_open.mp3")
+const GRATE_OPEN_SOUND = preload("res://assets/audio/sfx/metal_grate_open.ogg")
+const PICK_UP_SOUND = preload("res://assets/audio/sfx/pick_up.ogg")
+const DIALOGUE_BOX_SCENE = preload("res://ui/dialogue_box.tscn")
+const DIALOGUE_LINE_SCRIPT = preload("res://resources/dialogue_line.gd")
 const ITEM_DATA := {
 	"keycard_1": preload("res://items/keycard_1.tres"),
 	"screwdriver": preload("res://items/screwdriver.tres"),
 	"keycard_2": preload("res://items/keycard_2.tres"),
 	"note": preload("res://items/note.tres"),
 }
+
+@export var debug_mode := false
 
 const C_TEXT := Color("edf5f8")
 const C_MUTED := Color("adc0cd")
@@ -49,7 +48,6 @@ var selected_item_id := ""
 var selected_item_source_id := ""
 var keypad_overlay: Control
 var keypad_code_label: Label
-@onready var floor_layer: TileMapLayer = $World/FloorTiles
 @onready var wall_layer: TileMapLayer = $World/WallTiles
 var wall_collision: StaticBody2D
 var nearest_target: Dictionary = {}
@@ -69,6 +67,7 @@ var has_screwdriver := false
 var cryo_door_open := false
 var maintenance_door_open := false
 var ai_door_open := false
+var elevator_door_open := false
 var grate_open := false
 var grate_opening := false
 var ai_active := false
@@ -77,6 +76,10 @@ var keypad_buffer := ""
 var message_title := ""
 var message_body := ""
 var message_timer: Timer
+var door_audio_player: AudioStreamPlayer2D
+var grate_audio_player: AudioStreamPlayer2D
+var pick_up_audio_player: AudioStreamPlayer2D
+var dialogue_box: DialogueBox
 var message_target_id := ""
 var message_allows_continue := false
 var current_action_target_id := ""
@@ -85,14 +88,26 @@ func _ready() -> void:
 	_configure_input_actions()
 	font = ThemeDB.fallback_font
 	_build_hud()
+	_build_dialogue_box()
 	atlas_texture = load("res://assets/tileset.svg")
 	container_contents = {"drawer_left":[], "drawer_right":[], "locker_1":[], "locker_2":[], "locker_3":[], "locker_4":["screwdriver", "note"]}
 	_build_inventory_ui()
 	inventory_model.changed.connect(_refresh_inventory_ui)
 	_build_keypad_ui()
 	_build_pod_records()
-	_build_tileset()
 	_build_map()
+	door_audio_player = AudioStreamPlayer2D.new()
+	door_audio_player.name = "DoorOpenAudio"
+	door_audio_player.stream = DOOR_OPEN_SOUND
+	world_root.add_child(door_audio_player)
+	grate_audio_player = AudioStreamPlayer2D.new()
+	grate_audio_player.name = "GrateOpenAudio"
+	grate_audio_player.stream = GRATE_OPEN_SOUND
+	world_root.add_child(grate_audio_player)
+	pick_up_audio_player = AudioStreamPlayer2D.new()
+	pick_up_audio_player.name = "PickUpAudio"
+	pick_up_audio_player.stream = PICK_UP_SOUND
+	world_root.add_child(pick_up_audio_player)
 	_build_props()
 	_build_interactables()
 	message_timer = Timer.new()
@@ -101,6 +116,40 @@ func _ready() -> void:
 	message_timer.timeout.connect(_clear_message)
 	add_child(message_timer)
 	_show_message("RISVEGLIO", "Sistema criogenico: procedura di risveglio completata. Trova la keycard nella sala cryo.")
+
+func _build_dialogue_box() -> void:
+	dialogue_box = DIALOGUE_BOX_SCENE.instantiate()
+	add_child(dialogue_box)
+	dialogue_box.dialogue_started.connect(_on_dialogue_started)
+	dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
+
+func _on_dialogue_started() -> void:
+	_clear_message()
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(false)
+
+func _on_dialogue_finished() -> void:
+	player.set_physics_process(true)
+
+func _start_ai_greeting() -> void:
+	var lines: Array[DialogueLine] = []
+	for text in [
+		"Salve. Sono l'IA di bordo.",
+		"La nave ha subito danni e molte funzioni sono offline.",
+		"Ti assisterò nelle riparazioni.",
+	]:
+		var line: DialogueLine = DIALOGUE_LINE_SCRIPT.new()
+		line.speaker_name = "IA DI BORDO"
+		line.text = text
+		lines.append(line)
+	dialogue_box.start_dialogue(lines)
+
+func _open_all_doors_for_debug() -> void:
+	for door_id in ["cryo", "maintenance", "ai", "elevator"]:
+		var is_open := bool(get("%s_door_open" % door_id))
+		if not is_open:
+			_open_door(door_id, false)
+			set("%s_door_open" % door_id, true)
 
 func _build_hud() -> void:
 	var canvas := CanvasLayer.new()
@@ -120,6 +169,7 @@ func _configure_input_actions() -> void:
 		"move_down": [KEY_S, KEY_DOWN],
 		"interact": [KEY_E, KEY_SPACE],
 		"inventory": [KEY_I, KEY_TAB],
+		"debug_open_doors": [KEY_C],
 	}
 	for action_name in bindings:
 		if InputMap.has_action(action_name):
@@ -146,96 +196,24 @@ func _build_pod_records() -> void:
 		{"id":"214-12", "name":"Patrick Norman", "gender":"Uomo", "role":"Ingegnere", "dob":"25/01/2078", "broken":true}
 	]
 
-func _build_tileset() -> void:
-	var shared_tile_set := TileSet.new()
-	shared_tile_set.tile_size = Vector2i(TILE_SIZE, TILE_SIZE)
-	var atlas := TileSetAtlasSource.new()
-	atlas.texture = ROOM_TILE_TEXTURE
-	atlas.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
-	for y in range(5):
-		for x in range(4):
-			atlas.create_tile(Vector2i(x, y))
-	shared_tile_set.add_source(atlas, TILESET_SOURCE_ID)
-	floor_layer.tile_set = shared_tile_set
-	wall_layer.tile_set = shared_tile_set
-
+func _build_map() -> void:
 	wall_collision = StaticBody2D.new()
 	wall_collision.name = "WallCollision"
 	wall_collision.collision_layer = 1
 	wall_collision.collision_mask = 0
 	world_root.add_child(wall_collision)
-
-func _build_map() -> void:
-	# Compact cryo chamber, maintenance, corridor, AI Core and sealed elevator landing.
-	_fill_floor(Rect2i(1, 1, 19, 21))
-	_fill_floor(Rect2i(22, 1, 14, 12))
-	_fill_floor(Rect2i(20, 14, 12, 8))
-	_fill_floor(Rect2i(33, 14, 19, 17))
-	_fill_floor(Rect2i(23, 23, 6, 5))
-	# Thresholds are tiled as floor beneath the closed door sprites.
-	_fill_floor(Rect2i(26, 13, 2, 1))
-	_fill_floor(Rect2i(32, 16, 1, 3))
-	_fill_floor(Rect2i(25, 22, 2, 1))
-
-	# Cryo-214 perimeter; the east opening is the card door.
-	_wall_h(0, 0, 20); _wall_h(22, 0, 20)
-	_wall_v(0, 1, 21); _wall_v(20, 1, 13); _wall_v(20, 17, 21)
-	# Maintenance room perimeter; opening at x=26..27.
-	_wall_h(0, 21, 36); _wall_v(21, 1, 12); _wall_v(36, 1, 12)
-	_wall_h(13, 21, 25); _wall_h(13, 28, 36)
-	# Corridor bottom edge; the lift is a sealed continuation.
-	_wall_h(22, 20, 24); _wall_h(22, 27, 31)
-	# AI Core perimeter, with a west-side card door.
-	_wall_h(13, 32, 52); _wall_v(52, 14, 30)
-	_wall_h(31, 32, 52); _wall_v(32, 14, 15); _wall_v(32, 19, 30)
-	# Elevator vestibule visible beyond the closed south door.
-	_wall_v(22, 23, 27); _wall_v(29, 23, 27); _wall_h(28, 22, 29)
-
-	# Directional corner tiles follow the same atlas layout as Sky Fall's room.
-	_set_wall_corner(Vector2i(0, 0), WALL_TOP_CORNER, TILE_FLIP_H)
-	_set_wall_corner(Vector2i(20, 0), WALL_TOP_CORNER)
-	_set_wall_corner(Vector2i(0, 22), WALL_BOTTOM_CORNER, TILE_FLIP_H)
-	_set_wall_corner(Vector2i(20, 22), WALL_BOTTOM_CORNER)
-	_set_wall_corner(Vector2i(21, 0), WALL_TOP_CORNER, TILE_FLIP_H)
-	_set_wall_corner(Vector2i(36, 0), WALL_TOP_CORNER)
-	_set_wall_corner(Vector2i(21, 13), WALL_BOTTOM_CORNER, TILE_FLIP_H)
-	_set_wall_corner(Vector2i(36, 13), WALL_BOTTOM_CORNER)
-	_set_wall_corner(Vector2i(32, 13), WALL_TOP_CORNER, TILE_FLIP_H)
-	_set_wall_corner(Vector2i(52, 13), WALL_TOP_CORNER)
-	_set_wall_corner(Vector2i(32, 31), WALL_BOTTOM_CORNER, TILE_FLIP_H)
-	_set_wall_corner(Vector2i(52, 31), WALL_BOTTOM_CORNER)
-	_set_wall_corner(Vector2i(22, 28), WALL_BOTTOM_CORNER, TILE_FLIP_H)
-	_set_wall_corner(Vector2i(29, 28), WALL_BOTTOM_CORNER)
+	for cell in wall_layer.get_used_cells():
+		var shape_node := CollisionShape2D.new()
+		var box := RectangleShape2D.new()
+		box.size = Vector2(TILE_SIZE, TILE_SIZE)
+		shape_node.shape = box
+		shape_node.position = Vector2(cell.x * TILE_SIZE + TILE_SIZE / 2.0, cell.y * TILE_SIZE + TILE_SIZE / 2.0)
+		wall_collision.add_child(shape_node)
 
 	_add_door("cryo", Rect2(20 * TILE_SIZE, 14 * TILE_SIZE, TILE_SIZE, 48), Rect2(32, 112, 16, 48), true)
 	_add_door("maintenance", Rect2(26 * TILE_SIZE, 13 * TILE_SIZE, 32, TILE_SIZE), Rect2(48, 112, 32, 16), false)
 	_add_door("ai", Rect2(32 * TILE_SIZE, 16 * TILE_SIZE, TILE_SIZE, 48), Rect2(32, 112, 16, 48), true)
 	_add_door("elevator", Rect2(25 * TILE_SIZE, 22 * TILE_SIZE, 32, TILE_SIZE), Rect2(48, 112, 32, 16), false, true)
-
-func _fill_floor(area: Rect2i) -> void:
-	for y in range(area.position.y, area.position.y + area.size.y):
-		for x in range(area.position.x, area.position.x + area.size.x):
-			floor_layer.set_cell(Vector2i(x, y), TILESET_SOURCE_ID, FLOOR_TILE)
-
-func _wall_h(y: int, x_start: int, x_end: int) -> void:
-	for x in range(x_start, x_end + 1):
-		_paint_wall_cell(Vector2i(x, y), WALL_HORIZONTAL)
-
-func _wall_v(x: int, y_start: int, y_end: int) -> void:
-	for y in range(y_start, y_end + 1):
-		_paint_wall_cell(Vector2i(x, y), WALL_VERTICAL)
-
-func _set_wall_corner(cell: Vector2i, atlas_cell: Vector2i, alternative_tile := 0) -> void:
-	wall_layer.set_cell(cell, TILESET_SOURCE_ID, atlas_cell, alternative_tile)
-
-func _paint_wall_cell(cell: Vector2i, atlas_cell: Vector2i) -> void:
-	wall_layer.set_cell(cell, TILESET_SOURCE_ID, atlas_cell)
-	var shape_node := CollisionShape2D.new()
-	var box := RectangleShape2D.new()
-	box.size = Vector2(TILE_SIZE, TILE_SIZE)
-	shape_node.shape = box
-	shape_node.position = Vector2(cell.x * TILE_SIZE + TILE_SIZE / 2.0, cell.y * TILE_SIZE + TILE_SIZE / 2.0)
-	wall_collision.add_child(shape_node)
 
 func _add_door(door_id: String, rect: Rect2, texture_region: Rect2, vertical: bool, is_elevator := false) -> void:
 	var body := StaticBody2D.new()
@@ -333,13 +311,6 @@ func _build_props() -> void:
 	keycard_2_sprite.visible = false
 	world_root.add_child(keycard_2_sprite)
 
-	# Six wall readers: one on each face of each room door.
-	_add_card_reader(Vector2(19 * TILE_SIZE + 8, 15 * TILE_SIZE))
-	_add_card_reader(Vector2(21 * TILE_SIZE, 15 * TILE_SIZE))
-	_add_card_reader(Vector2(28 * TILE_SIZE, 12 * TILE_SIZE))
-	_add_card_reader(Vector2(28 * TILE_SIZE, 14 * TILE_SIZE))
-	_add_card_reader(Vector2(31 * TILE_SIZE, 17 * TILE_SIZE))
-	_add_card_reader(Vector2(33 * TILE_SIZE, 17 * TILE_SIZE))
 
 func _build_interactables() -> void:
 	_register_interactable({"id":"keycard_1", "position":Vector2(200, 328), "interaction_mode":"proximity", "interaction_radius":28.0, "label":"Raccogli keycard livello 1"})
@@ -381,11 +352,6 @@ func _refresh_interaction_sensors() -> void:
 		for sensor in interaction_sensors[target_id]:
 			if sensor.collision_layer != layer:
 				sensor.collision_layer = layer
-
-func _add_card_reader(position: Vector2) -> void:
-	var reader := _make_atlas_sprite(Rect2(0, 112, 8, 16), position, false)
-	reader.z_index = floori(position.y + 16.0)
-	world_root.add_child(reader)
 
 func _make_atlas_sprite(region: Rect2, position: Vector2, centered: bool) -> Sprite2D:
 	var texture := AtlasTexture.new()
@@ -665,6 +631,7 @@ func transfer_container_item(item_id: String, source_id: String, target_id: Stri
 		container_contents[source_id] = source_items
 	if target_id == "player":
 		inventory_model.add_item(item_id)
+		_play_pick_up_sound()
 	else:
 		var target_items: Array = container_contents[target_id]
 		if not target_items.has(item_id):
@@ -679,6 +646,10 @@ func _sync_item_flags() -> void:
 	has_level_1 = inventory_model.has_item("keycard_1")
 	has_screwdriver = inventory_model.has_item("screwdriver")
 	has_level_2 = inventory_model.has_item("keycard_2")
+
+func _play_pick_up_sound() -> void:
+	pick_up_audio_player.global_position = player.global_position
+	pick_up_audio_player.play()
 
 func _open_container(container_id: String) -> void:
 	current_action_target_id = ""
@@ -807,6 +778,11 @@ func _update_keypad_display() -> void:
 	keypad_code_label.text = "•".repeat(keypad_buffer.length()) + "_".repeat(8 - keypad_buffer.length())
 
 func _unhandled_input(event: InputEvent) -> void:
+	if dialogue_box != null and dialogue_box.is_open:
+		if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+			dialogue_box.advance()
+			get_viewport().set_input_as_handled()
+		return
 	if keypad_active:
 		if event is InputEventKey and event.pressed and not event.echo:
 			_handle_keypad_key(event)
@@ -819,6 +795,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if inventory_open:
 		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("interact"):
 			_close_inventory()
+		get_viewport().set_input_as_handled()
+		return
+	if debug_mode and event.is_action_pressed("debug_open_doors"):
+		_open_all_doors_for_debug()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("interact"):
@@ -897,6 +877,8 @@ func _target_is_available(target_id: String) -> bool:
 		return false
 	if target_id == "door_ai" and ai_door_open:
 		return false
+	if target_id == "door_elevator" and elevator_door_open:
+		return false
 	if target_id == "keycard_1" and has_level_1:
 		return false
 	if target_id == "keycard_2" and (not grate_open or has_level_2):
@@ -922,6 +904,7 @@ func _interact_with_target(target_id: String) -> void:
 			if not inventory_model.add_item("keycard_1"):
 				_show_message("INVENTARIO PIENO", "Non c'è spazio per la keycard.")
 				return
+			_play_pick_up_sound()
 			_sync_item_flags()
 			keycard_1_sprite.visible = false
 			_refresh_inventory_ui()
@@ -967,17 +950,22 @@ func _interact_with_target(target_id: String) -> void:
 			if not inventory_model.add_item("keycard_2"):
 				_show_message("INVENTARIO PIENO", "Non c'è spazio per la keycard.")
 				return
+			_play_pick_up_sound()
 			_sync_item_flags()
 			keycard_2_sprite.visible = false
 			_refresh_inventory_ui()
 			_show_message("KEYCARD LIVELLO 2", "Keycard raccolta. Ora puoi aprire la porta della sala AI Core.")
 		"ai_terminal":
 			ai_active = true
-			_show_message("IA DI BORDO", "Terminale attivato.\nIA: Ti sento. Sono online.")
+			_clear_message()
+			_start_ai_greeting()
 
-func _open_door(door_id: String) -> void:
+func _open_door(door_id: String, play_sound := true) -> void:
 	var shape_node: CollisionShape2D = door_shapes[door_id]
 	var sprite: Sprite2D = door_sprites[door_id]
+	if play_sound:
+		door_audio_player.global_position = sprite.global_position
+		door_audio_player.play()
 	var box_shape := shape_node.shape as RectangleShape2D
 	var shape_size := box_shape.size
 	var vertical := shape_size.y > shape_size.x
@@ -1000,6 +988,8 @@ func _open_grate() -> void:
 	if grate_open or grate_opening:
 		return
 	grate_opening = true
+	grate_audio_player.global_position = grate_sprite.global_position
+	grate_audio_player.play()
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
@@ -1039,6 +1029,8 @@ func _clear_message() -> void:
 	queue_redraw()
 
 func _objective_text() -> String:
+	if debug_mode:
+		return "MODALITÀ DEBUG · PREMI C PER APRIRE LE PORTE"
 	if ai_active:
 		return "IA DI BORDO ONLINE — FINE PROTOTIPO"
 	if not has_level_1:

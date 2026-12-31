@@ -1,13 +1,23 @@
 extends CharacterBody2D
 
 const MOVE_SPEED := 112.0
+const FOOTSTEP_INTERVAL := 0.375
+const FOOTSTEP_SOUND = preload("res://assets/audio/sfx/metal_foot_steps.wav")
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var interaction_ray: RayCast2D = $InteractionRay
 var animation_clock := 0.0
+var footstep_timer := 0.0
 var facing_direction := Vector2.DOWN
+var footstep_player: AudioStreamPlayer2D
 
 func _ready() -> void:
+	footstep_player = AudioStreamPlayer2D.new()
+	footstep_player.name = "FootstepAudio"
+	footstep_player.stream = FOOTSTEP_SOUND
+	footstep_player.volume_db = -6.0
+	footstep_player.max_polyphony = 3
+	add_child(footstep_player)
 	_update_interaction_ray()
 	_update_sprite_frame(false, 0)
 
@@ -18,11 +28,17 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 0.0:
 		facing_direction = direction.normalized()
 		_update_interaction_ray()
+	if get_real_velocity().length_squared() > 25.0:
 		animation_clock += delta
 		var walk_frame := 1 + (int(animation_clock * 8.0) % 3)
 		_update_sprite_frame(true, walk_frame)
+		footstep_timer -= delta
+		if footstep_timer <= 0.0:
+			footstep_player.play()
+			footstep_timer = FOOTSTEP_INTERVAL
 	else:
 		animation_clock = 0.0
+		footstep_timer = 0.0
 		_update_sprite_frame(false, 0)
 	# Sort the character at the feet so furniture can occlude its upper body naturally.
 	z_index = floori(global_position.y + 13.0)
